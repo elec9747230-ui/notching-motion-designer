@@ -191,7 +191,8 @@ type CamProfile =
 
 type FeedMotionConfig = {
   profile: 'trapezoidal' | 's-curve';
-  jerkLimit_mm_s3?: number;
+  accelLimit_mm_s2?: number;   // Trapezoidal용 (미지정 시 재료 기본값)
+  jerkLimit_mm_s3?: number;    // S-curve용 (미지정 시 재료 기본값)
 };
 
 type Project = {
@@ -286,9 +287,9 @@ type SimResult = {
 
 **피드 윈도우:** angle 0°→360° 스캔. lift ≤ sheetClearance 첫 구간을 윈도우로 식별. 윈도우가 안 잡히면 즉시 FAIL.
 
-**Trapezoidal:** 3구간(가속-등속-감속). 시간 최단 가정 또는 사용자 a_max 지정.
+**Trapezoidal:** 3구간(가속-등속-감속). 사용자가 `accelLimit_mm_s2`(또는 재료별 기본값) 지정 → 거리 D, 가속 한계 a, 등속 비율 50% 기본으로 T_required 계산. peak jerk는 가속 전환 시점의 유한차분 값으로 보고.
 
-**S-curve:** 7-segment, jerk-limited. 사용자 jerk_limit 또는 재료별 권장값.
+**S-curve:** 7-segment, jerk-limited. 사용자 `jerkLimit_mm_s3`(또는 재료별 기본값) 지정 → 시간 최적 jerk-limited 곡선. 양 프로파일 모두 같은 D를 같은 T_required 안에 끝내므로 비교 시 가속/jerk 피크 차이가 시각화됨.
 
 **장력 1차 모델:** `T_unwinder(t) = T_setpoint − I_uw · dω/dt · r_core/r_current`, 권취경은 한 사이클 내 정적.
 
