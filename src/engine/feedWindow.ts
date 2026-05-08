@@ -18,7 +18,8 @@ export function extractFeedWindow(
   const open = new Array<boolean>(samples);
   for (let i = 0; i < samples; i++) {
     const angle = (i / samples) * 360;
-    open[i] = evaluateCam(cam, angle) <= sheetClearance_mm;
+    // Feed window opens when slide is retracted above clearance (sheet has room to feed).
+    open[i] = evaluateCam(cam, angle) > sheetClearance_mm;
   }
 
   const n = samples;

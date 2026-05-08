@@ -50,14 +50,15 @@ describe('simulator integration', () => {
     expect(result.pass).toBe(false);
   });
 
-  it('emits FEED_WINDOW_ZERO warning when cam keeps slide above clearance', () => {
+  it('emits FEED_WINDOW_ZERO warning when cam keeps slide engaged below clearance', () => {
     const stuckProject: Project = {
       ...sampleProject,
       machine: {
         ...sampleProject.machine,
         press: {
           ...sampleProject.machine.press,
-          cam: { kind: 'csv', lift_mm_byAngle: [{ angle_deg: 0, lift_mm: 100 }, { angle_deg: 360, lift_mm: 100 }] },
+          // Slide stays at lift = 0 (engaged at sheet) for the entire cycle → no feed window.
+          cam: { kind: 'csv', lift_mm_byAngle: [{ angle_deg: 0, lift_mm: 0 }, { angle_deg: 360, lift_mm: 0 }] },
         },
       },
     };

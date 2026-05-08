@@ -5,10 +5,12 @@ import { FeedMotionTab } from './tabs/FeedMotionTab';
 import { DancerTab } from './tabs/DancerTab';
 import { EndEffectorTab } from './tabs/EndEffectorTab';
 import { JsonTab } from './tabs/JsonTab';
+import { LineAnimationTab } from './tabs/LineAnimationTab';
 
-type TabKey = 'summary' | 'phase' | 'feed' | 'dancer' | 'endEffector' | 'json';
+type TabKey = 'summary' | 'animation' | 'phase' | 'feed' | 'dancer' | 'endEffector' | 'json';
 const TABS: { key: TabKey; label: string; el: () => ReactNode }[] = [
   { key: 'summary',     label: '요약',       el: () => <SummaryTab /> },
+  { key: 'animation',   label: '라인 동작',  el: () => <LineAnimationTab /> },
   { key: 'phase',       label: '위상 동기',  el: () => <PhaseSyncTab /> },
   { key: 'feed',        label: 'FEED 모션', el: () => <FeedMotionTab /> },
   { key: 'dancer',      label: '댄서',       el: () => <DancerTab /> },
